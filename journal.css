@@ -1,0 +1,63 @@
+.ribbon{display:flex;position:relative;overflow:hidden;background:#392317;color:var(--paper);height:76px;align-items:center}
+.belt,.strip{display:flex;align-items:center;width:max-content;flex:none}
+.strip{min-width:100vw;justify-content:space-around;animation:glide 38s linear infinite}
+.strip span{white-space:nowrap;font:italic clamp(22px,2.1vw,42px) Baskerville,Georgia;display:flex;align-items:center}
+.strip span:after{content:'✦';font:19px Georgia;margin:0 3vw;color:#dab374}
+@keyframes glide{to{transform:translateX(-100%)}}
+.paused .strip{animation-play-state:paused}
+#pauseBand{position:absolute;right:0;background:#392317;color:#f7dcab;height:100%;width:60px;box-shadow:-16px 0 22px #392317;font-size:16px}
+#journal,#faq,#export{display:grid;grid-template-columns:1fr 1fr;gap:8vw;align-items:center}
+.portrait{width:90%;position:relative}
+.portrait>img{width:100%;display:block;border-radius:48% 48% 5px 5px}
+.swatch{position:absolute;width:46%;aspect-ratio:1;border-radius:50%;overflow:hidden;right:-14%;bottom:7%;outline:1px solid #bc9559;outline-offset:6px;border:6px solid var(--paper)}
+.swatch img{width:250%;position:absolute;left:-79%;top:-162%}
+#journal h2,#faq h2,#export h2{font-size:clamp(40px,4.8vw,85px)}
+#features button{display:flex;align-items:center;justify-content:space-between;text-align:start;width:100%;padding:18px 0;border-top:1px solid var(--line);font:clamp(21px,2vw,32px) Georgia;gap:16px}
+#features button:after{content:'+';font:24px Georgia;color:var(--gold)}
+#features button[aria-expanded=true]:after{content:'−'}
+#features p,details p{font-size:clamp(16px,1.15vw,20px);padding-bottom:22px;max-width:52ch}
+#export{background:#321e16;color:var(--paper);gap:5vw}
+#export small,#export button{color:#efcc8e}
+#export p{color:#efe0ce}
+.globe svg{width:100%;height:auto}
+.routes{animation:route 6s linear infinite}
+@keyframes route{to{stroke-dashoffset:-120}}
+#languages{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+#languages button{padding:10px 15px;border:1px solid #e4bf8177;border-radius:32px}
+#languages button:hover,#languages [aria-pressed=true]{background:var(--paper);color:var(--ink)}
+#faq{grid-template-columns:2fr 3fr;background:#f5e9d6;align-items:start}
+details{border-top:1px solid #cfb692}
+details:last-child{border-bottom:1px solid #cfb692}
+summary{cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:24px;list-style:none;font:clamp(20px,1.7vw,30px) Georgia;padding:23px 0}
+summary::-webkit-details-marker{display:none}
+summary:after{content:'+';color:var(--gold);font-size:25px}
+details[open] summary:after{content:'−'}
+#contact{text-align:center}
+#contact small{justify-content:center}
+#channels{display:grid;grid-template-columns:repeat(3,1fr);margin-top:4vw;border-block:1px solid var(--line)}
+.channel{display:grid;justify-items:center;gap:12px;padding:36px 14px;align-content:start}
+.channel+.channel{border-inline-start:1px solid var(--line)}
+.channel svg{width:36px;height:36px;color:var(--gold);stroke-width:1.4}
+.channel strong{font:30px Georgia}
+.channel span{line-height:1.5;color:#715c47;max-width:32ch}
+.channel b{font-size:14px;color:var(--gold);margin-top:10px;overflow-wrap:anywhere}
+.channel:not(a) b{font-weight:400;color:#766858}
+a.channel{transition:background .25s}
+a.channel:hover{background:#f6ead5}
+@media(max-width:900px){
+ #journal,#export,#faq{grid-template-columns:1fr;gap:30px}
+ .portrait{width:min(80%,400px);margin-inline:auto}
+ .globe{max-width:400px;margin:auto}
+ #channels{grid-template-columns:1fr}
+ .channel+.channel{border-inline-start:none;border-top:1px solid var(--line)}
+ .channel{padding:28px 12px}
+ .ribbon{height:60px}
+ .strip span:after{margin:0 24px}
+ #pauseBand{width:46px}
+ #languages button{padding:10px 12px}
+ #faq h2{margin-bottom:0}
+}
+@media(prefers-reduced-motion:reduce){
+ .ribbon{overflow-x:auto}
+ .strip+ .strip,#pauseBand{display:none}
+}
